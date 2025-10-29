@@ -1,0 +1,37 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: SkillforgeBackend
+
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5432/skillforge
+    username: skillforge_dbuser
+    password: ${SKILLFORGE_DB_PASSWD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+      connection-timeout: 20000
+      minimum-idle: 2
+
+  jpa:
+    hibernate:
+      ddl-auto: none          # Liquibase gère le schéma
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/changelog/db.changelog-master.xml
+    default-schema: skillforge
+    contexts: dev
+    drop-first: false          # ne pas drop la DB à chaque run
+
+logging:
+  level:
+    org.springframework: INFO
+    org.hibernate.SQL: DEBUG
+    liquibase: INFO
